@@ -9,6 +9,11 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.function.Consumer;
 
+/**
+ * Directory selection dialog for choosing image folder.
+ * Provides a text field for manual path entry and a browse button for folder selection.
+ * Uses callback pattern to notify when a valid directory is selected.
+ */
 public class PathFrame extends JFrame implements ActionListener {
     private JTextField textField;
     private JButton accept;
@@ -28,6 +33,9 @@ public class PathFrame extends JFrame implements ActionListener {
         this.add(createPanel());
     }
 
+    /**
+     * Creates the main panel with input field and buttons.
+     */
     private Component createPanel() throws MalformedURLException {
         JPanel panel = new JPanel();
         JLabel label = new JLabel("Select a directory:");
@@ -45,18 +53,27 @@ public class PathFrame extends JFrame implements ActionListener {
         return panel;
     }
 
+    /**
+     * Creates the Accept button to confirm directory selection.
+     */
     private void createAcceptButton() {
         accept = new JButton("Accept");
         accept.setBounds(10, 75, 80, 25);
         accept.addActionListener(this);
     }
 
+    /**
+     * Creates the Cancel button to exit the application.
+     */
     private void createCancelButton() {
         cancel = new JButton("Cancel");
         cancel.setBounds(100, 75, 80, 25);
         cancel.addActionListener(this);
     }
 
+    /**
+     * Creates the browse button to open folder selection dialog.
+     */
     private void createSelectButton() throws MalformedURLException {
         URL url = new URL("https://cdn1.iconfinder.com/data/icons/document-edit-line/64/Document-doc-file-folder-bundle-sheaf-archive-16.png");
         ImageIcon icon = new ImageIcon(url);
@@ -66,6 +83,9 @@ public class PathFrame extends JFrame implements ActionListener {
         select.addActionListener(this);
     }
 
+    /**
+     * Opens a file chooser dialog for directory selection.
+     */
     private void createFileChooser() {
         JFileChooser chooser = new JFileChooser();
         chooser.setCurrentDirectory(new File(System.getProperty("user.home")));
@@ -77,15 +97,24 @@ public class PathFrame extends JFrame implements ActionListener {
         }
     }
 
+    /**
+     * Sets the callback to be invoked when a valid path is selected.
+     * @param callback Function to handle the selected path
+     */
     public void setOnPathSelected(Consumer<String> callback) {
         this.onPathSelected = callback;
     }
 
+    /**
+     * Handles button click events.
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         String text = textField.getText();
         File file = new File(text);
+
         if (file.isDirectory() && e.getSource() == accept) {
+            // Valid directory selected - notify callback
             if (onPathSelected != null) {
                 onPathSelected.accept(text);
             }

@@ -7,6 +7,11 @@ import java.io.File;
 import java.io.FilenameFilter;
 import java.util.Set;
 
+/**
+ * Loads images from the file system.
+ * Scans a directory for supported image formats and creates a circular
+ * navigation structure. Implements the Strategy pattern via ImageLoader interface.
+ */
 public class FileImageLoader implements ImageLoader {
     private final File[] files;
 
@@ -14,8 +19,12 @@ public class FileImageLoader implements ImageLoader {
         this.files = folder.listFiles(isImage());
     }
 
+    // Supported image file extensions
     private static final Set<String> imageExtensions = Set.of(".jpg", ".png", ".jpeg", ".bmp", ".tiff", ".gif");
 
+    /**
+     * Creates a filename filter that accepts only image files.
+     */
     private static FilenameFilter isImage() {
         return (dir, name) -> {
             String lowerName = name.toLowerCase();
@@ -23,6 +32,10 @@ public class FileImageLoader implements ImageLoader {
         };
     }
 
+    /**
+     * Loads the first image from the directory.
+     * Returns null if the directory is empty or contains no valid images.
+     */
     @Override
     public Image load() {
         if (files == null || files.length == 0) {
@@ -31,6 +44,10 @@ public class FileImageLoader implements ImageLoader {
         return imageAt(0);
     }
 
+    /**
+     * Creates an Image instance at the specified index with circular navigation.
+     * Uses anonymous inner class to create a self-contained navigation structure.
+     */
     private Image imageAt(int i) {
         return new Image() {
             @Override
